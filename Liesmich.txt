@@ -1,0 +1,185 @@
+KRACHWERK   /   0.3.0   /   Windows x64   /   VST3
+Testversion für MiniDAW und andere VST3-Hosts
+
+Update von 0.1.0 oder 0.2.0
+
+Die Plug-in-ID bleibt gleich. Bitte die DAW schließen, den alten Ordner
+außerhalb des Plug-in-Suchpfads sichern und den gesamten Ordner ersetzen.
+Für den ersten Test eine Projektkopie öffnen. Krachwerk 0.3.0 liest
+KRW1 und KRW2. Ältere Versionen können die neuen KRW3-Dateien und
+Projektzustände nicht lesen.
+
+Einstieg
+
+1. ZIP entpacken und den gesamten Ordner Krachwerk.vst3 mit seinem
+   Unterordner Contents in den VST3-Suchpfad deiner DAW kopieren.
+   Ein üblicher Pfad ist C:\Program Files\Common Files\VST3\
+2. Plug-ins neu einlesen. Krachwerk als Audioeffekt auf einer Mono-
+   oder Stereospur öffnen. Es belegt einen Slot. Für einen eigenen
+   Host mit direkter Dateiauswahl liegt die DLL im Bundle unter
+   Contents\x86_64-win\Krachwerk.vst3. Nur eine Kopie einbinden.
+3. Mit niedriger Abhörlautstärke starten. Unten links öffnet der
+   aktuelle Klangname die 19 Werksklänge. „Direkt“ beginnt trocken.
+   „Glas & Draht“ eignet sich für Gitarre. „Federdruck“ zeigt die
+   neue Endstufe, „Quakwerk“ das Auto-Wah. Weitere neue Klänge sind
+   „Kupferdraht“ und „Nachtbus“.
+
+Boden und Rack
+
+Die acht Namen unter den Geräten bilden eine durchgehende Effektkette.
+Ein Klick auf einen Namen zeigt die vier zugehörigen Geräte auf Seite
+1 oder 2. Die farbigen Unterstreichungen markieren aktive Effekte,
+die bernsteinfarbene Umrandung zeigt die sichtbare Gruppe. Ziehe einen
+Namen auf eine andere Position, um auch zwischen den Seiten zu sortieren.
+Für einen ersten Test „Schraubstock“ direkt vor „Kreissäge“ ziehen.
+Der schmale orange Trennstrich zeigt die Position der aktiven Amp-Stufe.
+
+Die beiden Tasten oben wechseln die Darstellung der gleichen Kette.
+Das Signal läuft auf dem Boden von links nach rechts, im Rack von
+oben nach unten. Ein Gehäuse am Logo greifen und auf einen anderen
+Platz ziehen. Die Stecker und Kabel zeigen die serielle Verbindung.
+Fußschalter, LED oder Rackschalter schalten den jeweiligen Effekt ein.
+Der silberne Regler rechts oben steuert den Ausgang.
+
+Regler vertikal ziehen oder das Mausrad nutzen. Umschalt verfeinert
+die Schritte, Strg + Klick stellt den Standardwert wieder her.
+Beim Überfahren zeigt die untere Zeile Parameter und aktuellen Wert.
+
+KREISSÄGE      Fuzz mit asymmetrischer Sättigung, Tonblende und Pegel
+STRUDEL        Stereo-Chorus mit Rate, Modulationstiefe und Mischung
+ZEITMASCHINE   Echo mit leichtem Gleichlauffehler und gedämpfter Rückkopplung
+BODENNEBEL     Algorithmischer Hall mit vier gekoppelten Verzögerungen
+
+SCHRAUBSTOCK   Stereo-Kompressor mit gekoppelter Regelung für links
+               und rechts. DRUCK erhöht die Kompression. ZEIT setzt
+               die Ansprechzeit von 0,5 bis 50 ms und beeinflusst
+               die Erholzeit. PEGEL gleicht den Lautstärkeunterschied aus.
+TIEFFLUG       Flanger mit moduliertem Kurzdelay und Rückkopplung
+UMLAUF         Phaser mit sechs Allpass-Stufen
+HERZSCHLAG     Tremolo von 0,5 bis 15 Hz. FORM verändert den Verlauf
+               von einer weichen Welle hin zu einem eckigen Puls.
+
+TAP zweimal im gewünschten Abstand drücken. SYNC folgt der DAW, bei
+fehlenden Tempodaten gelten zuerst 120 BPM. 1/8. bedeutet punktierte
+Achtel. Der Zeitregler schaltet bei Handbedienung auf freie Zeit.
+MIX mischt die gesamte Kette zum unbearbeiteten Eingang. BYPASS
+umgeht die Bearbeitung einschließlich des Masterreglers.
+
+Chromatisches Stimmgerät
+
+TUNER anklicken und eine Saite einzeln anschlagen. Die DAW muss dabei
+Audio an das Plug-in schicken. Die Messung erfolgt vor Gate und Effekten
+am summierten Eingang. Der Bezugston ist A4 mit 440 Hz. Die Anzeige
+verwendet das deutsche H und Kreuzvorzeichen. Grün bedeutet höchstens
+drei Cent Abweichung. Bei mehrstimmigem Spiel, Nebengeräuschen oder stark
+unterschiedlichen Phasen der beiden Eingänge kann die Anzeige springen.
+
+Für lautloses Stimmen die große Taste unten im Stimmgerät drücken.
+Die Messung bleibt aktiv. Neue Stimmsignale erreichen weder Delay noch
+Hall. ZURÜCK oder das Schließen des Editors hebt die Stummschaltung auf.
+Ein paralleler Direktmonitor am Audiointerface bleibt davon unberührt.
+
+AMP + BOX
+
+Amp und Lautsprecher lassen sich einzeln aktivieren. Sind beide aus,
+bleiben die acht Pedale nutzbar. Auswahlfelder anklicken, Zahlenfelder
+vertikal ziehen. NACH SLOT 0 setzt die Stufe vor das erste Pedal,
+1 hinter das erste und 8 hinter das letzte. Mit BODEN oder RACK geht
+es zurück. Die Amp-Taste leuchtet auch bei aktiver Stufe.
+
+Drei Verstärker, Gain und Dreiband-Klangregelung. SAG fährt die
+zusätzliche Endstufensättigung hoch. Kräftige Anschläge drücken die
+Verstärkung kurz herunter. PRESENCE regelt die oberen Frequenzen.
+IN und GATE sitzen vor der Kette, STEREOBREITE wirkt auf das Effektsignal.
+
+Für die Mikrofone eine der vier Boxen wählen und die IR ausschalten.
+Das linke Mikrofon A und das rechte Mikrofon B lassen sich über die
+Lautsprecher ziehen. Zum Rand hin wird der Klang dunkler. MIK A oder
+MIK B wählt das Mikrofon für Typ, Winkel und Abstand. Beide bieten
+Dynamisch, Band und Kondensator. Der Regler MIK B mischt von A allein
+über beide bis zu B allein. B NORMAL kehrt beim Anklicken die Polarität
+von B um. Bei ähnlichen Signalen kann sich der Klang dabei auslöschen.
+
+Eigene Boxen-IR laden
+
+WAV LADEN öffnet die Datei und aktiviert sie. Die IR ersetzt Box und
+Mikrofone. Amp und Effekte bleiben verfügbar. Zum Vergleichen auf die
+Taste mit der IR-Länge klicken. Der IR-Regler daneben ändert den Pegel
+um bis zu 12 dB in beide Richtungen. Leise anfangen, denn die Pegel
+verschiedener IRs können stark abweichen.
+
+Unterstützt werden RIFF-WAV bis 16 MiB, Mono oder Stereo, PCM mit
+16/24/32 Bit oder Float32 und 8 bis 384 kHz. Krachwerk verwendet die
+ersten 2048 Samples pro Kanal und nach der Anpassung an die Projektrate
+ebenfalls höchstens 2048. Bei 48 kHz sind das knapp 43 ms. Stille am
+Anfang bleibt erhalten. Die beiden WAVs im Ordner Beispiel-IRs sind
+synthetische Impulsantworten der eigenen Boxenfilter bei 48 kHz.
+
+Eine Instanz teilt sich eine IR über alle Szenen und die A/B-Speicher.
+Jede Szene merkt sich den Schaltzustand und den Pegel. Eine neue WAV
+ersetzt die vorige IR in dieser Instanz. Vorher bei Bedarf über DATEI
+eine .krw-Datei speichern. Das Projekt und die .krw-Datei enthalten die
+gekürzten Impulsdaten. Die ursprüngliche WAV wird danach nicht benötigt.
+
+WAH / LIVE / MIDI
+
+Quakwerk sitzt hinter dem Gate vor den acht Effekten. WAH auf Pedal
+stellen und die Wippe vertikal ziehen. In Auto folgt das Filter dem
+Anschlag. PEDAL verschiebt die Ausgangsposition, AUTO bestimmt die
+Empfindlichkeit. RESONANZ betont die Filterspitze. MIX dosiert das Wah.
+
+Auf eine der acht vorbelegten Szenen klicken, um sie abzurufen. Zum
+Speichern erst den Klang einstellen, dann SZENE SICHERN und den Zielplatz
+anklicken. Das überschreibt den Platz. Die Markierung zeigt die letzte
+gewählte Szene. Damit die Szenen nach dem Schließen erhalten bleiben,
+das Projekt oder eine .krw-Datei speichern.
+
+Zum Einlernen eines Fußpedals mit der rechten Maustaste auf PEDAL
+klicken und am Controller einen CC senden. Alternativ MIDI LEARN drücken,
+Ziel wählen und den Controller bewegen. Für einen Szenentaster die
+Szenentaste als Ziel wählen und am Fußschalter einen kurzen CC-Impuls
+von 0 auf 127 und zurück senden. Für Ein/Aus-Schalter abwechselnd 127
+und 0 senden. ZUORDNUNGEN listet die Belegungen zum Entfernen auf.
+Ein CC steuert ein Ziel auf allen MIDI-Kanälen. Neues Einlernen ersetzt
+vorherige Belegungen dieses CCs oder Ziels.
+
+Über die DAW müssen MIDI-Learn und CC-Zuordnungen des VST3-Hosts
+unterstützt werden. Falls nichts ankommt, im Live-Fenster auf den
+MIDI-Eingang klicken und ein Windows-Gerät wählen. Den Eingang bei
+Bedarf zuerst in der DAW freigeben. Doppelte Weiterleitung vermeiden.
+Der direkte Windows-Eingang ist nur bei geöffnetem Editor aktiv und
+wird nach dem Öffnen neu gewählt.
+
+Vergleichen und speichern
+
+A oder B wechselt den Vergleichsspeicher. A > B kopiert den aktuellen
+Klang auf die andere Seite. UNDO und REDO betreffen lokale Änderungen.
+DATEI lädt und speichert .krw-Presets. Dabei wird der ganze Satz
+aus Klang, Reihenfolge, acht Szenen, CC-Belegungen und IR ersetzt.
+Beim Laden alter Dateien starten die Szenen mit den Werkseinstellungen,
+die CC-Liste und die IR sind leer. Vor dem Laden eigene Einstellungen
+sichern. Die Auswahl eines Werksklangs ändert nur den aktuellen Klang.
+
+Das Projekt speichert zusätzlich die Boden/Rack-Wahl. A/B-Vergleich,
+Undo, laufende Hallfahnen und Echo-Speicher sind temporär. Es gibt
+keine Anmeldung und keine Netzwerkfunktionen.
+
+Stand und Grenzen
+
+Windows x64, per MinGW-w64 gebaut und unsigniert. Jede veröffentlichte
+Fassung wurde vorher automatisch unter Windows geladen, geöffnet und
+bedient, dazu laufen die Tests für Klang, MIDI und Stimmgerät. Ein echter
+Fußcontroller und einzelne DAWs sind damit nicht geprüft. Beim Wechsel von
+Szenen, Amp, Box, IR oder Reihenfolge kann es knacken. Die Zeiger dienen
+als Pegelindikatoren und sind keine kalibrierten VU-Instrumente.
+
+Jeder der acht Effekte kommt einmal vor. Keine verschachtelten VST3s.
+Die Amp-, Boxen- und Mikrofonklänge sind eigene Näherungen mit Filtern
+und Sättigung. Kein Looper und keine parallele Verkabelung.
+
+Die VST3-Schnittstellen von Steinberg stehen unter der MIT-Lizenz.
+Der zugehörige Lizenztext liegt in Steinberg-LICENSE.txt.
+
+Krachwerk ist freie Software unter der GNU General Public License,
+Version 3. Der Lizenztext liegt in LICENSE.txt, der Quellcode auf
+https://github.com/Feineflammen/krachwerk

@@ -1,0 +1,427 @@
+Krachwerk 0.3.0 – Testprotokoll
+Linux x64 – gemeinsamer Audiokern und VST3-Komponente ohne Windows-Editor
+* Creating tests...
+* Running tests...
+Result: 47 tests passed, 0 tests failed
+KRW2 import and neutral extensions OK
+KRW1 import, defaults and truncated state rejection OK
+Factory, interfaces, state roundtrip and invalid state rejection OK
+In-place stereo processing and tail OK
+78 pitch tests, max error 1.420 cents, silence and mute ramp OK
+Muted dry note detected, no echo or reverb at unmute, output restored OK
+45/45 legacy stereo renders (15 presets x 3 sample rates) bit-identical
+151 panel layouts and controls OK
+WAV PCM 16/24/32 and float, stereo impulse, rate conversion, invalid files, embedded state OK
+MIDI CC learn, scene trigger, map and scene restore OK
+Auto wah, sag, presence and second microphone alter output OK
+Two factory IRs verified against analytic impulse OK
+All 40320 routes and 64 slot moves OK
+Mappings, signal order, dry signal, bypass, NaN and extreme rates OK
+Four independent impulse responses and effect tails OK
+Four new effects change the input independently OK
+240000 samples with randomized parameter changes OK
+View switching preserves bit-identical stereo output OK
+Windows x64 – statische Kontrolle des Cross-Builds, kein Laufzeittest
+Windows03/Krachwerk.vst3/Contents/x86_64-win/Krachwerk.vst3: PE32+ executable for MS Windows 5.02 (DLL), x86-64 (stripped to external PDB), 11 sections
+Entry 2 0000000000061000 00bfe220 Resource Directory [.rsrc]
+	DLL Name: comdlg32.dll
+	DLL Name: GDI32.dll
+	DLL Name: gdiplus.dll
+	DLL Name: KERNEL32.dll
+	DLL Name: msvcrt.dll
+	DLL Name: ole32.dll
+	DLL Name: USER32.dll
+	DLL Name: WINMM.dll
+	[   0] +base[   1]  0000 ExitDll
+	[   1] +base[   2]  0001 GetPluginFactory
+	[   2] +base[   3]  0002 InitDll
+The .rsrc Resource Directory section:
+Steinberg Validator – Linux x64
+* Loading module...
+
+	./Krachwerk.vst3
+
+* Check valid bundle structure...
+
+* Scanning classes...
+
+  Factory Info:
+	vendor = Krachwerk
+	url = 
+	email = 
+
+  Class Info 0:
+	name = Krachwerk
+	category = Audio Module Class
+	subCategories = Fx|Guitar
+	version = 0.3.0
+	sdkVersion = VST 3.8.1
+	cid = E42A02F120EC490F8ACE386D84E94870
+
+* Checking snapshots...
+
+Info: No snapshots in Bundle.
+
+* Creating tests...
+
+* Running tests...
+
+-------------------------------------------------------------
+TestSuite : Krachwerk
+-------------------------------------------------------------
+
+-------------------------------------------------------------
+TestSuite : General Tests
+-------------------------------------------------------------
+
+[Scan Editor Classes]
+Info:  ===Scan Editor Classes ====================================
+Info:  Processor and edit controller united.
+[Succeeded]
+
+[Scan Buses]
+Info:  ===Scan Buses ====================================
+Info:  => Audio Buses: [1 In(s) => 1 Out(s)]
+Info:       In [0]: "Eingang" (Main-Default Active) 
+Info:       Out[0]: "Ausgang" (Main-Default Active) 
+Info:  => Event Buses: [1 In(s) => 0 Out(s)]
+Info:       In [0]: "MIDI CC" (Main-Default Active) 
+[Succeeded]
+
+[Scan Parameters]
+Info:  ===Scan Parameters ====================================
+Info:  This component exports 81 parameter(s)
+Info:  Note: it could be better to use UnitInfo in order to sort Parameters (>20).
+Info:     Parameter 000 (id=0): [title="Kreissaege / Fuzz"] [unit="%"] [type = Float, default = 0.360000, unit = 0]
+Info:     Parameter 001 (id=1): [title="Kreissaege / Ton"] [unit="%"] [type = Float, default = 0.530000, unit = 0]
+Info:     Parameter 002 (id=2): [title="Kreissaege / Pegel"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 003 (id=3): [title="Strudel / Rate"] [unit="Hz"] [type = Float, default = 0.300000, unit = 0]
+Info:  =>Parameter 003 (id=3): getParamValueByString ("0.24") doesn't return the original normalized value! Got 0.301030 instead of 0.300000.
+Info:     Parameter 004 (id=4): [title="Strudel / Tiefe"] [unit="%"] [type = Float, default = 0.480000, unit = 0]
+Info:     Parameter 005 (id=5): [title="Strudel / Mix"] [unit="%"] [type = Float, default = 0.330000, unit = 0]
+Info:     Parameter 006 (id=6): [title="Zeitmaschine / Zeit"] [unit="ms"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 007 (id=7): [title="Zeitmaschine / Echo"] [unit="%"] [type = Float, default = 0.340000, unit = 0]
+Info:     Parameter 008 (id=8): [title="Zeitmaschine / Mix"] [unit="%"] [type = Float, default = 0.200000, unit = 0]
+Info:     Parameter 009 (id=9): [title="Bodennebel / Raum"] [unit="%"] [type = Float, default = 0.490000, unit = 0]
+Info:     Parameter 010 (id=10): [title="Bodennebel / Ton"] [unit="%"] [type = Float, default = 0.530000, unit = 0]
+Info:     Parameter 011 (id=11): [title="Bodennebel / Mix"] [unit="%"] [type = Float, default = 0.180000, unit = 0]
+Info:     Parameter 012 (id=12): [title="Kreissaege"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 013 (id=13): [title="Strudel"] [unit=""] [type = Toggle, default = 1.000000, unit = 0]
+Info:     Parameter 014 (id=14): [title="Zeitmaschine"] [unit=""] [type = Toggle, default = 1.000000, unit = 0]
+Info:     Parameter 015 (id=15): [title="Bodennebel"] [unit=""] [type = Toggle, default = 1.000000, unit = 0]
+Info:     Parameter 016 (id=16): [title="Master"] [unit="dB"] [type = Float, default = 0.800000, unit = 0]
+Info:     Parameter 017 (id=17): [title="Bypass"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 018 (id=18): [title="Reihenfolge"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 019 (id=19): [title="Gesamtmix"] [unit="%"] [type = Float, default = 1.000000, unit = 0]
+Info:     Parameter 020 (id=20): [title="Tempo"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 021 (id=21): [title="Eingang"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 022 (id=22): [title="Noise Gate"] [unit="dB"] [type = Float, default = 0.000000, unit = 0]
+Info:     Parameter 023 (id=23): [title="Amp"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 024 (id=24): [title="Gain"] [unit="%"] [type = Float, default = 0.420000, unit = 0]
+Info:     Parameter 025 (id=25): [title="Bass"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 026 (id=26): [title="Mitten"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 027 (id=27): [title="Hoehen"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 028 (id=28): [title="Box"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 029 (id=29): [title="Mikrofon"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 030 (id=30): [title="Abstand"] [unit="cm"] [type = Float, default = 0.220000, unit = 0]
+Info:  =>Parameter 030 (id=30): getParamValueByString ("24") doesn't return the original normalized value! Got 0.224490 instead of 0.220000.
+Info:     Parameter 031 (id=31): [title="Position"] [unit="%"] [type = Float, default = 0.330000, unit = 0]
+Info:     Parameter 032 (id=32): [title="Winkel"] [unit="Grad"] [type = Float, default = 0.150000, unit = 0]
+Info:  =>Parameter 032 (id=32): getParamValueByString ("11") doesn't return the original normalized value! Got 0.146667 instead of 0.150000.
+Info:     Parameter 033 (id=33): [title="Amp nach Slot"] [unit=""] [type = Discrete, default = 0.250000, unit = 0]
+Info:     Parameter 034 (id=34): [title="Breite"] [unit="%"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 035 (id=35): [title="Ansicht"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 036 (id=36): [title="Schraubstock / Druck"] [unit="%"] [type = Float, default = 0.560000, unit = 0]
+Info:     Parameter 037 (id=37): [title="Schraubstock / Zeit"] [unit="ms"] [type = Float, default = 0.250000, unit = 0]
+Info:  =>Parameter 037 (id=37): getParamValueByString ("3.59") doesn't return the original normalized value! Got 0.249848 instead of 0.250000.
+Info:     Parameter 038 (id=38): [title="Schraubstock / Pegel"] [unit="dB"] [type = Float, default = 0.620000, unit = 0]
+Info:     Parameter 039 (id=39): [title="Tiefflug / Rate"] [unit="Hz"] [type = Float, default = 0.310000, unit = 0]
+Info:  =>Parameter 039 (id=39): getParamValueByString ("0.25") doesn't return the original normalized value! Got 0.309894 instead of 0.310000.
+Info:     Parameter 040 (id=40): [title="Tiefflug / Tiefe"] [unit="%"] [type = Float, default = 0.680000, unit = 0]
+Info:     Parameter 041 (id=41): [title="Tiefflug / Mix"] [unit="%"] [type = Float, default = 0.440000, unit = 0]
+Info:     Parameter 042 (id=42): [title="Umlauf / Rate"] [unit="Hz"] [type = Float, default = 0.460000, unit = 0]
+Info:  =>Parameter 042 (id=42): getParamValueByString ("0.50") doesn't return the original normalized value! Got 0.460409 instead of 0.460000.
+Info:     Parameter 043 (id=43): [title="Umlauf / Tiefe"] [unit="%"] [type = Float, default = 0.780000, unit = 0]
+Info:     Parameter 044 (id=44): [title="Umlauf / Mix"] [unit="%"] [type = Float, default = 0.510000, unit = 0]
+Info:     Parameter 045 (id=45): [title="Herzschlag / Rate"] [unit="Hz"] [type = Float, default = 0.550000, unit = 0]
+Info:  =>Parameter 045 (id=45): getParamValueByString ("4.89") doesn't return the original normalized value! Got 0.550235 instead of 0.550000.
+Info:     Parameter 046 (id=46): [title="Herzschlag / Tiefe"] [unit="%"] [type = Float, default = 0.700000, unit = 0]
+Info:     Parameter 047 (id=47): [title="Herzschlag / Form"] [unit="%"] [type = Float, default = 0.200000, unit = 0]
+Info:     Parameter 048 (id=48): [title="Schraubstock"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 049 (id=49): [title="Tiefflug"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 050 (id=50): [title="Umlauf"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 051 (id=51): [title="Herzschlag"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 052 (id=52): [title="Reihenfolge II"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 053 (id=53): [title="Verteilung"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 054 (id=54): [title="Amp nach Slot 5-8"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 055 (id=55): [title="Quakwerk"] [unit=""] [type = Discrete, default = 0.000000, unit = 0]
+Info:     Parameter 056 (id=56): [title="Pedal"] [unit="%"] [type = Float, default = 0.380000, unit = 0]
+Info:     Parameter 057 (id=57): [title="Resonanz"] [unit="%"] [type = Float, default = 0.570000, unit = 0]
+Info:     Parameter 058 (id=58): [title="Empfindlichkeit"] [unit="%"] [type = Float, default = 0.540000, unit = 0]
+Info:     Parameter 059 (id=59): [title="Wah Mix"] [unit="%"] [type = Float, default = 0.850000, unit = 0]
+Info:     Parameter 060 (id=60): [title="Amp Sag"] [unit="%"] [type = Float, default = 0.000000, unit = 0]
+Info:     Parameter 061 (id=61): [title="Presence"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 062 (id=62): [title="Mikro A vertikal"] [unit="%"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 063 (id=63): [title="Mikro B"] [unit=""] [type = Discrete, default = 0.500000, unit = 0]
+Info:     Parameter 064 (id=64): [title="Mikro B horizontal"] [unit="%"] [type = Float, default = 0.640000, unit = 0]
+Info:     Parameter 065 (id=65): [title="Mikro B vertikal"] [unit="%"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 066 (id=66): [title="Mikro B Winkel"] [unit="Grad"] [type = Float, default = 0.230000, unit = 0]
+Info:  =>Parameter 066 (id=66): getParamValueByString ("17") doesn't return the original normalized value! Got 0.226667 instead of 0.230000.
+Info:     Parameter 067 (id=67): [title="Mikro B Abstand"] [unit="cm"] [type = Float, default = 0.450000, unit = 0]
+Info:  =>Parameter 067 (id=67): getParamValueByString ("46") doesn't return the original normalized value! Got 0.448980 instead of 0.450000.
+Info:     Parameter 068 (id=68): [title="Anteil Mikro B"] [unit="%"] [type = Float, default = 0.000000, unit = 0]
+Info:     Parameter 069 (id=69): [title="Mikro B Polaritaet"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 070 (id=70): [title="IR aktiv"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 071 (id=71): [title="IR Pegel"] [unit="dB"] [type = Float, default = 0.500000, unit = 0]
+Info:     Parameter 072 (id=72): [title="Mikro A links"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 073 (id=73): [title="Szene 1"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 074 (id=74): [title="Szene 2"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 075 (id=75): [title="Szene 3"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 076 (id=76): [title="Szene 4"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 077 (id=77): [title="Szene 5"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 078 (id=78): [title="Szene 6"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 079 (id=79): [title="Szene 7"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+Info:     Parameter 080 (id=80): [title="Szene 8"] [unit=""] [type = Toggle, default = 0.000000, unit = 0]
+[Succeeded]
+
+[MIDI Mapping]
+Info:  ===MIDI Mapping ====================================
+Info:  MIDI Mapping getMidiControllerAssignment (0, 0) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 1) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 2) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 3) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 4) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 5) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 6) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 7) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 8) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 9) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 10) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 11) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 12) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 13) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 14) : no assignment available!
+Info:  MIDI Mapping getMidiControllerAssignment (0, 15) : no assignment available!
+[Succeeded]
+
+[MIDI Learn]
+Info:  ===MIDI Learn ====================================
+Info:  onLiveMIDIControllerInput do not return kResultTrue!
+Info:  onLiveMIDIControllerInput do not return kResultTrue!
+[Succeeded]
+
+[Scan Units]
+Info:  ===Scan Units ====================================
+Info:  This component has no units.
+[Succeeded]
+
+[Scan Programs]
+Info:  ===Scan Programs ====================================
+Info:  This component does not export any programs.
+[Succeeded]
+
+[Terminate/Initialize]
+Info:  ===Terminate/Initialize ====================================
+[Succeeded]
+
+[Check Unit Structure]
+Info:  ===Check Unit Structure ====================================
+Info:  This component does not support IUnitInfo!
+[Succeeded]
+
+[Valid State Transition 32bits]
+Info:  ===Valid State Transition 32bits ====================================
+[Succeeded]
+
+[Valid State Transition 64bits]
+Info:  ===Valid State Transition 64bits ====================================
+[Succeeded]
+
+[Bus Consistency]
+Info:  ===Bus Consistency ====================================
+[Succeeded]
+
+[Bus Activation]
+Info:  ===Bus Activation ====================================
+Info:     Bus Activation: Input Audio Bus (0) (kMain)
+Info:     Bus Activation: Output Audio Bus (0) (kMain)
+Info:     Bus Activation: Input Event Bus (0) (kMain)
+[Succeeded]
+
+[Check Audio Bus Arrangement]
+Info:  ===Check Audio Bus Arrangement ====================================
+Info:     Check Input Audio Bus Arrangement (0)
+Info:     Check Output Audio Bus Arrangement (0)
+[Succeeded]
+
+[SideChain Arrangement]
+Info:  ===SideChain Arrangement ====================================
+[Succeeded]
+
+[Suspend/Resume]
+Info:  ===Suspend/Resume ====================================
+[Succeeded]
+
+[Note Expression]
+Info:  ===Note Expression ====================================
+Info:  No Note Expression interface supplied!
+[Succeeded]
+
+[Keyswitch]
+Info:  ===Keyswitch ====================================
+Info:  No Keyswitch interface supplied!
+[Succeeded]
+
+[ProcessContext Requirements]
+Info:  ===ProcessContext Requirements ====================================
+Info:  ProcessContextRequirements:
+Info:   - Tempo
+[Succeeded]
+
+-------------------------------------------------------------
+TestSuite : Single Precision (32 bit) Tests
+-------------------------------------------------------------
+
+[Process Test]
+[Succeeded]
+
+[Process function running in another thread]
+Info:  ===Process function running in another thread ====================================
+[Succeeded]
+
+[Silence Flags]
+Info:  ===Silence Flags ====================================
+[Succeeded]
+
+[Silence Processing]
+Info:  ===Silence Processing ====================================
+[Succeeded]
+
+[Parameters Flush (no Buffer)]
+Info:  ===Parameters Flush (no Buffer) ====================================
+[Succeeded]
+
+[Parameters Flush 2 (only numChannel==0)]
+Info:  ===Parameters Flush 2 (only numChannel==0) ====================================
+[Succeeded]
+
+[Parameters Flush 2 (no Buffer, no parameter change)]
+Info:  ===Parameters Flush 2 (no Buffer, no parameter change) ====================================
+[Succeeded]
+
+[Variable Block Size]
+Info:  ===Variable Block Size ====================================
+[Succeeded]
+
+[Process Format]
+Info:  ===Process Format ====================================
+Info:  ***Tested Sample Rates***
+Info:        22050 Hz - processed successfully!
+Info:        32000 Hz - processed successfully!
+Info:        44100 Hz - processed successfully!
+Info:        48000 Hz - processed successfully!
+Info:        88200 Hz - processed successfully!
+Info:        96000 Hz - processed successfully!
+Info:       192000 Hz - processed successfully!
+Info:       384000 Hz - processed successfully!
+Info:    1234.5678 Hz - processed successfully!
+Info:    12345.678 Hz - processed successfully!
+Info:    123456.78 Hz - processed successfully!
+Info:    1234567.8 Hz - processed successfully!
+[Succeeded]
+
+[Parameter Bypass persistence]
+Info:  ===Parameter Bypass persistence ====================================
+[Succeeded]
+
+[In: Stereo: 2 Channels, Out: Stereo: 2 Channels]
+Info:  ===In: Stereo: 2 Channels, Out: Stereo: 2 Channels ====================================
+[Succeeded]
+
+[In: Mono: 1 Channels, Out: Mono: 1 Channels]
+Info:  ===In: Mono: 1 Channels, Out: Mono: 1 Channels ====================================
+[Succeeded]
+
+[Accuracy: Block, 1 Parameters, Change every100 Samples]
+Info:  ===Accuracy: Block, 1 Parameters, Change every100 Samples ====================================
+[Succeeded]
+
+[Accuracy: Sample, 1 Parameters, Change every100 Samples]
+Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+[Succeeded]
+
+-------------------------------------------------------------
+TestSuite : Double Precision (64 bit) Tests
+-------------------------------------------------------------
+
+[Process Test]
+[Succeeded]
+
+[Process function running in another thread]
+Info:  ===Process function running in another thread ====================================
+[Succeeded]
+
+[Silence Flags]
+Info:  ===Silence Flags ====================================
+[Succeeded]
+
+[Silence Processing]
+Info:  ===Silence Processing ====================================
+[Succeeded]
+
+[Parameters Flush (no Buffer)]
+Info:  ===Parameters Flush (no Buffer) ====================================
+[Succeeded]
+
+[Parameters Flush 2 (only numChannel==0)]
+Info:  ===Parameters Flush 2 (only numChannel==0) ====================================
+[Succeeded]
+
+[Parameters Flush 2 (no Buffer, no parameter change)]
+Info:  ===Parameters Flush 2 (no Buffer, no parameter change) ====================================
+[Succeeded]
+
+[Variable Block Size]
+Info:  ===Variable Block Size ====================================
+[Succeeded]
+
+[Process Format]
+Info:  ===Process Format ====================================
+Info:  ***Tested Sample Rates***
+Info:        22050 Hz - processed successfully!
+Info:        32000 Hz - processed successfully!
+Info:        44100 Hz - processed successfully!
+Info:        48000 Hz - processed successfully!
+Info:        88200 Hz - processed successfully!
+Info:        96000 Hz - processed successfully!
+Info:       192000 Hz - processed successfully!
+Info:       384000 Hz - processed successfully!
+Info:    1234.5678 Hz - processed successfully!
+Info:    12345.678 Hz - processed successfully!
+Info:    123456.78 Hz - processed successfully!
+Info:    1234567.8 Hz - processed successfully!
+[Succeeded]
+
+[Parameter Bypass persistence]
+Info:  ===Parameter Bypass persistence ====================================
+[Succeeded]
+
+[In: Stereo: 2 Channels, Out: Stereo: 2 Channels]
+Info:  ===In: Stereo: 2 Channels, Out: Stereo: 2 Channels ====================================
+[Succeeded]
+
+[In: Mono: 1 Channels, Out: Mono: 1 Channels]
+Info:  ===In: Mono: 1 Channels, Out: Mono: 1 Channels ====================================
+[Succeeded]
+
+[Accuracy: Block, 1 Parameters, Change every100 Samples]
+Info:  ===Accuracy: Block, 1 Parameters, Change every100 Samples ====================================
+[Succeeded]
+
+[Accuracy: Sample, 1 Parameters, Change every100 Samples]
+Info:  ===Accuracy: Sample, 1 Parameters, Change every100 Samples ====================================
+[Succeeded]
+
+-------------------------------------------------------------
+Result: 47 tests passed, 0 tests failed
+-------------------------------------------------------------

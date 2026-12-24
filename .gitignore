@@ -1,0 +1,14 @@
+# Bauausgaben
+out/
+source/out/
+dist/
+*.o
+*.obj
+*.exe
+*.raw
+
+# Von den Tests erzeugt
+Krachwerk-*-Demo.wav
+
+# Release-Pakete gehören zu den GitHub-Releases, nicht ins Repo
+*.zip
